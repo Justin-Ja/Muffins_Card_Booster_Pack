@@ -1,3 +1,4 @@
 {
-  
+  "MUFFINSCARDBOOSTERPACK-ARM_GUARD.title": "Arm Guard",
+  "MUFFINSCARDBOOSTERPACK-ARM_GUARD.description": "Lose {HpLoss:diff()} HP. Gain {Block:diff()} Block."
 }
