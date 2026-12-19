@@ -50,14 +50,26 @@ BaseLib prefixes every model ID with the root namespace (`MuffinsCardBoosterPack
 
 If the card needs custom keywords or hover tips, also update `localization/eng/card_keywords.json` / `static_hover_tips.json`. Cards using existing base-game keywords (e.g. `CardKeyword.Exhaust`) do not need keyword entries.
 
-## Placeholder art procedure (TODO)
+## Placeholder art procedure (TODO / defaults)
 
-The user makes the real art later. For **every required art file** a new card/power needs:
+The user makes the real art later. The project provides TODO images at the root of the mod resource folder (`MuffinsCardBoosterPack/`):
 
-1. If `TODO.png` exists at the **repository root**, copy it to the required target path(s).
-2. If `TODO.png` does not exist, create the target file as a minimal valid blank/transparent 1x1 PNG using the base64 filler below.
-3. Put the file at the exact path the card expects, named `<snake_lower_class>.png`, so the user can simply replace that file later.
-4. Mention in your final response which placeholder files were created for the user to replace.
+| Art kind | TODO source | Size | Default fallback source |
+| --- | --- | --- | --- |
+| Big card portrait, normal art | `MuffinsCardBoosterPack/TODO_big.png` | 1000x760 | `MuffinsCardBoosterPack/images/card_portraits/big/card.png` |
+| Big card portrait, full-art card | `MuffinsCardBoosterPack/TODO.png` | 606x852 | `MuffinsCardBoosterPack/images/card_portraits/big/card.png` |
+| Small card portrait (optional) | use default `images/card_portraits/card.png` (250x190); no dedicated TODO small image | 250x190 | `MuffinsCardBoosterPack/images/card_portraits/card.png` |
+| Power icon | no dedicated TODO image; use default `images/powers/power.png` | 64x64 | `MuffinsCardBoosterPack/images/powers/power.png` |
+| Big power icon | no dedicated TODO image; use default `images/powers/big/power.png` | 256x256 | `MuffinsCardBoosterPack/images/powers/big/power.png` |
+| Relic icons (if/when needed) | no dedicated TODO image; use defaults | - | `images/relics/relic.png`, `images/relics/big/relic.png`, `images/relics/relic_outline.png` |
+
+For **every required art file** a new card/power needs:
+
+1. Pick the TODO source above for that art kind if it exists (for normal-art cards use `TODO_big.png`; for full-art cards use `TODO.png`) and copy it to the required target path.
+2. Otherwise copy the default fallback image for that art kind.
+3. Only if neither the TODO nor the default exists, create the target file as a minimal valid blank/transparent 1x1 PNG using the base64 filler below.
+4. Put the file at the exact path the card expects, named `<snake_lower_class>.png`, so the user can simply replace that file later.
+5. Mention in your final response which placeholder files were created for the user to replace.
 
 Minimal blank PNG filler (68 bytes, 1x1 transparent):
 
@@ -68,16 +80,22 @@ iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAA
 Example Bash command (from repo root):
 
 ```bash
-mkdir -p "MuffinsCardBoosterPack/images/card_portraits/big"
-if [ -f TODO.png ]; then
-  cp TODO.png "MuffinsCardBoosterPack/images/card_portraits/big/example_strike.png"
+# Normal-art card example; for a full-art card use MuffinsCardBoosterPack/TODO.png instead.
+target="MuffinsCardBoosterPack/images/card_portraits/big/example_strike.png"
+mkdir -p "$(dirname "$target")"
+if [ -f "MuffinsCardBoosterPack/TODO_big.png" ]; then
+  cp "MuffinsCardBoosterPack/TODO_big.png" "$target"
+elif [ -f "MuffinsCardBoosterPack/TODO.png" ]; then
+  cp "MuffinsCardBoosterPack/TODO.png" "$target"
+elif [ -f "MuffinsCardBoosterPack/images/card_portraits/big/card.png" ]; then
+  cp "MuffinsCardBoosterPack/images/card_portraits/big/card.png" "$target"
 else
   echo 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=' \
-    | base64 -d > "MuffinsCardBoosterPack/images/card_portraits/big/example_strike.png"
+    | base64 -d > "$target"
 fi
 ```
 
-The base classes fall back to `images/card_portraits/big/card.png` if a portrait is missing, but still create the named placeholder so the user has the right file to replace.
+The base classes fall back to `images/card_portraits/big/card.png` if a portrait is missing, but still create the named placeholder (from TODO or the default) so the user has the right file to replace.
 
 ## Attack card template
 
@@ -232,7 +250,7 @@ Add the power's own title and description to `MuffinsCardBoosterPack/localizatio
 - `MuffinsCardBoosterPack/images/powers/<power_snake>.png` — the buff/debuff icon shown in combat.
 - `MuffinsCardBoosterPack/images/powers/big/<power_snake>.png` — the larger icon.
 
-Use the TODO placeholder procedure for both. **Power cards need card art (card_portraits) in addition to these power icons.** The base class falls back to `power.png` in each folder, but still place named placeholders so the user can replace them.
+Create both using the placeholder art procedure (copy the default `power.png` / `big/power.png` to the named placeholder path, or the blank filler if a default is missing). **Power cards need card art (card_portraits) in addition to these power icons.** The base class falls back to `power.png` in each folder, but still place named placeholders so the user can replace them.
 
 ## Validation checklist
 
