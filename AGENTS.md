@@ -15,18 +15,22 @@ A content mod for **Slay the Spire 2** (Early Access), written in C# / .NET 9 on
 MuffinsCardBoosterPackCode/          C# source
   MainFile.cs                        [ModInitializer], Harmony entry point, logger, ResPath
   Cards/MuffinsCardBoosterPackCard.cs    base class for cards (portrait path helpers)
+  Cards/Ironclad Cards/              Ironclad card classes
   Powers/MuffinsCardBoosterPackPower.cs  base class for powers
   Relics/MuffinsCardBoosterPackRelic.cs  base class for relics
   Extensions/StringExtensions.cs         asset path helpers with fallbacks
 MuffinsCardBoosterPack/              Godot resources / assets shipped in the .pck
   localization/eng/*.json            cards, powers, relics, keywords, ancients, hover tips
-  images/card_portraits(/big)/       <cardname>.png (placeholder fallbacks: card.png)
+  images/card_portraits/<Pool> Cards/       <cardname>.png (smaller portrait)
+  images/card_portraits/big/<Pool> Cards/   <cardname>.png (TODO_big placeholder source)
   images/powers(/big)/               <powername>.png (placeholder: power.png)
   images/relics(/big)/               <relicname>.png (placeholder: relic.png)
 MuffinsCardBoosterPack.csproj        build, deploy-to-game, and .pck export targets
 Directory.Build.props                GodotPath for export; optional Sts2Path override
 Sts2PathDiscovery.props              auto-locates the StS2 install + mods folder
 ```
+
+Cards are grouped by pool: code in `Cards/<Pool> Cards/` (e.g. `Cards/Ironclad Cards/`) and portraits in `images/card_portraits/<Pool> Cards/` plus `images/card_portraits/big/<Pool> Cards/`. `MuffinsCardBoosterPackCard` derives the folder from `Pool.Title` capitalized plus ` Cards` (`IroncladCardPool` -> `Ironclad Cards`). The C# namespace stays `MuffinsCardBoosterPack.MuffinsCardBoosterPackCode.Cards` regardless of folder.
 
 New cards/powers/relics should inherit the matching base class in `MuffinsCardBoosterPackCode/`, so asset paths resolve automatically from the class name (lowercase, no mod prefix).
 

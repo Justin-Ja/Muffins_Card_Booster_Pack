@@ -32,7 +32,7 @@ BaseLib prefixes every model ID with the root namespace (`MuffinsCardBoosterPack
 
 ## Files required for every card
 
-1. **Code**: `MuffinsCardBoosterPackCode/Cards/<ClassName>.cs`
+1. **Code**: `MuffinsCardBoosterPackCode/Cards/<Pool> Cards/<ClassName>.cs` (e.g. `Cards/Ironclad Cards/Foo.cs`). Cards are grouped by pool folder, but the C# namespace stays `MuffinsCardBoosterPack.MuffinsCardBoosterPackCode.Cards`.
    - `public class <ClassName> : MuffinsCardBoosterPackCard` (see `Cards/MuffinsCardBoosterPackCard.cs`).
    - Constructor base call: `(cost, CardType, CardRarity, TargetType)`.
    - Add `[Pool(typeof(<Pool>))]` on the class so it is obtainable. Pool classes live in `MegaCrit.Sts2.Core.Models.CardPools`: `ColorlessCardPool`, `IroncladCardPool`, `SilentCardPool`, `DefectCardPool`, `NecrobinderCardPool`, `RegentCardPool`, etc. (The earlier `../ColourlessCardTest` mod used `ColorlessCardPool`.)
@@ -44,9 +44,10 @@ BaseLib prefixes every model ID with the root namespace (`MuffinsCardBoosterPack
    ```
    Use SmartFormat variable placeholders matching the card's vars (`{Damage:diff()}`, `{Block:diff()}`, `{HpLoss:diff()}`, `{Heal:diff()}`, `{Cards:diff()}`, `{Energy:diff()}`, ...). **`PowerVar<T>` uses the power class's full type name as its placeholder** — e.g. `new PowerVar<VulnerablePower>(1)` is `{VulnerablePower:diff()}`, NOT `{Vulnerable:diff()}`; `PowerVar<RegenPower>` is `{RegenPower:diff()}`. A wrong placeholder breaks the whole description string at runtime (other placeholders in the same description may render broken/unformatted too). Keyword names like `Exhaust` can be written in text if the card has that keyword.
    **Do NOT put keyword names like `Exhaust`/`Retain` in the description text when they are in `CanonicalKeywords`** — the card UI appends keyword labels automatically (Exhaust goes after the description, Retain/Innate etc. before it), so writing it yourself duplicates it. Only mention keywords in prose when they are not actual keywords on the card.
-3. **Card art**: `MuffinsCardBoosterPack/images/card_portraits/big/<snake>.png`
+3. **Card art**: `MuffinsCardBoosterPack/images/card_portraits/big/<Pool> Cards/<snake>.png` (e.g. `big/Ironclad Cards/foo.png`)
    - Required. Size target 1000x760 (normal art) or 606x852 (full art). Only this big image is required for the card to work.
-   - Optional smaller image: `MuffinsCardBoosterPack/images/card_portraits/<snake>.png` (250x190 / 250x350). Optional beta art: `MuffinsCardBoosterPack/images/card_portraits/beta/<snake>.png`.
+   - Optional smaller image: `MuffinsCardBoosterPack/images/card_portraits/<Pool> Cards/<snake>.png` (250x190 / 250x350). Optional beta art: `MuffinsCardBoosterPack/images/card_portraits/<Pool> Cards/beta/<snake>.png`.
+   - `<Pool> Cards` is the pool's `Pool.Title` capitalized plus ` Cards` (`IroncladCardPool` -> `Ironclad Cards`, `ColorlessCardPool` -> `Colorless Cards`); the base class resolves this automatically.
    - Use the TODO placeholder procedure below instead of leaving art missing or skipping it.
 
 If the card needs custom keywords or hover tips, also update `localization/eng/card_keywords.json` / `static_hover_tips.json`. Cards using existing base-game keywords (e.g. `CardKeyword.Exhaust`) do not need keyword entries.
@@ -81,8 +82,9 @@ iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAA
 Example Bash command (from repo root):
 
 ```bash
-# Normal-art card example; for a full-art card use MuffinsCardBoosterPack/TODO.png instead.
-target="MuffinsCardBoosterPack/images/card_portraits/big/example_strike.png"
+# Normal-art card example; replace "Ironclad Cards" with the card's pool folder.
+# For a full-art card use MuffinsCardBoosterPack/TODO.png instead.
+target="MuffinsCardBoosterPack/images/card_portraits/big/Ironclad Cards/example_strike.png"
 mkdir -p "$(dirname "$target")"
 if [ -f "MuffinsCardBoosterPack/TODO_big.png" ]; then
   cp "MuffinsCardBoosterPack/TODO_big.png" "$target"
@@ -96,7 +98,7 @@ else
 fi
 ```
 
-The base classes fall back to `images/card_portraits/big/card.png` if a portrait is missing, but still create the named placeholder (from TODO or the default) so the user has the right file to replace.
+The base classes fall back to the global `images/card_portraits/big/card.png` if a portrait is missing, but still create the named placeholder (from TODO or the default) in the pool folder so the user has the right file to replace.
 
 ## Attack card template
 
@@ -330,7 +332,7 @@ Before finishing:
 - [ ] Card class inherits `MuffinsCardBoosterPackCard`, is `public`, and has `[Pool(typeof(...))]`.
 - [ ] Required overrides/members compile (`CanonicalVars`, `OnPlay`, `OnUpgrade`, plus `Type` and `StackType` on any power model).
 - [ ] `localization/eng/cards.json` has `.title` and `.description` for the card; power cards also have power `.title`/`.description` in `localization/eng/powers.json`.
-- [ ] Card portrait placeholder exists at `images/card_portraits/big/<card_snake>.png`.
+- [ ] Card portrait placeholder exists at `images/card_portraits/big/<Pool> Cards/<card_snake>.png`.
 - [ ] For power cards: power model class, localization, and `images/powers/<power_snake>.png` + `images/powers/big/<power_snake>.png` all exist.
 - [ ] Run `dotnet build` and fix compile errors/warnings (including analyzer missing-localization warnings).
 - [ ] Do **not** commit or push; tell the user the card is ready and prompt them to commit/push, and list any TODO placeholder files to replace.

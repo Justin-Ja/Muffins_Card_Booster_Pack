@@ -18,5 +18,9 @@
   "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.title": "Expect a Rework",
   "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.description": "Gain {Block:diff()} Block. \nGain {StrengthPower:diff()} Strength.",
   "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.title": "Frightening Stare",
-  "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.description": "{IfUpgraded:show:Exhaust a card in your hand.|Exhaust a random card in your hand.}\nApply {WeakPower:diff()} Weak to ALL enemies."
+  "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.description": "{IfUpgraded:show:Exhaust a card in your hand.|Exhaust a random card in your hand.}\nApply {WeakPower:diff()} Weak to ALL enemies.",
+  "MUFFINSCARDBOOSTERPACK-DEMENTIA.title": "Dementia",
+  "MUFFINSCARDBOOSTERPACK-DEMENTIA.description": "At the end of your turn, if this is in your hand, Exhaust a random other card in your hand. If it is the only card in your hand, Exhaust it instead.",
+  "MUFFINSCARDBOOSTERPACK-CORRUPTED_RAM.title": "Corrupted RAM",
+  "MUFFINSCARDBOOSTERPACK-CORRUPTED_RAM.description": "Gain {Energy:diff()} Energy. \nAdd a Dementia to your hand."
 }
