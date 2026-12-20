@@ -16,5 +16,7 @@
   "MUFFINSCARDBOOSTERPACK-SHOW_OF_MIGHT.title": "Show of Might",
   "MUFFINSCARDBOOSTERPACK-SHOW_OF_MIGHT.description": "{IfUpgraded:show:Copy the target enemy's Strength, plus 3.|Copy the target enemy's Strength.}",
   "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.title": "Expect a Rework",
-  "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.description": "Gain {Block:diff()} Block. \nGain {StrengthPower:diff()} Strength."
+  "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.description": "Gain {Block:diff()} Block. \nGain {StrengthPower:diff()} Strength.",
+  "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.title": "Frightening Stare",
+  "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.description": "{IfUpgraded:show:Exhaust a card in your hand.|Exhaust a random card in your hand.}\nApply {WeakPower:diff()} Weak to ALL enemies."
 }
