@@ -20,7 +20,7 @@
   "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.title": "Frightening Stare",
   "MUFFINSCARDBOOSTERPACK-FRIGHTENING_STARE.description": "{IfUpgraded:show:Exhaust a card in your hand.|Exhaust a random card in your hand.}\nApply {WeakPower:diff()} Weak to ALL enemies.",
   "MUFFINSCARDBOOSTERPACK-DEMENTIA.title": "Dementia",
-  "MUFFINSCARDBOOSTERPACK-DEMENTIA.description": "At the end of your turn, if this is in your hand, Exhaust a random other card in your hand. If it is the only card in your hand, Exhaust it instead.",
+  "MUFFINSCARDBOOSTERPACK-DEMENTIA.description": "At the end of your turn, if this is in your hand, Exhaust a random card in your hand.",
   "MUFFINSCARDBOOSTERPACK-CORRUPTED_RAM.title": "Corrupted RAM",
-  "MUFFINSCARDBOOSTERPACK-CORRUPTED_RAM.description": "Gain {Energy:diff()} Energy. \nAdd a Dementia to your hand."
+  "MUFFINSCARDBOOSTERPACK-CORRUPTED_RAM.description": "Gain {StrengthPower:diff()} Strength, {DexterityPower:diff()} Dexterity, and {FocusPower:diff()} temporary Focus. \nAdd a Dementia to your hand."
 }
