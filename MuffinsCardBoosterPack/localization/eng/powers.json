@@ -4,5 +4,11 @@
   "MUFFINSCARDBOOSTERPACK-PERFORMANCE_MODE_POWER.smartDescription": "If you have a Plasma Orb channeled, draw {Amount} additional card at the start of your turn.",
   "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.title": "Virtual Machine",
   "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.description": "At the start of your turn, if you have a Dark Orb channeled, gain {Amount} Block.",
-  "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.smartDescription": "At the start of your turn, if you have a Dark Orb channeled, gain {Amount} Block."
+  "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.smartDescription": "At the start of your turn, if you have a Dark Orb channeled, gain {Amount} Block.",
+  "MUFFINSCARDBOOSTERPACK-SOUL_REAPING_POWER.title": "Soul Reaping",
+  "MUFFINSCARDBOOSTERPACK-SOUL_REAPING_POWER.description": "Whenever an enemy dies, add {Amount} Souls to your draw pile and 1 Soul to your hand.",
+  "MUFFINSCARDBOOSTERPACK-SOUL_REAPING_POWER.smartDescription": "Whenever an enemy dies, add {Amount} Souls to your draw pile and 1 Soul to your hand.",
+  "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.title": "Foreshadowing",
+  "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.description": "Whenever any creature dies, apply {Amount} Doom to ALL enemies.",
+  "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.smartDescription": "Whenever any creature dies, apply {Amount} Doom to ALL enemies."
 }
