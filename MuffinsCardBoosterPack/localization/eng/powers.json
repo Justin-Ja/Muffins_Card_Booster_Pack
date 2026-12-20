@@ -1,3 +1,8 @@
 {
-  
+  "MUFFINSCARDBOOSTERPACK-PERFORMANCE_MODE_POWER.title": "Performance Mode",
+  "MUFFINSCARDBOOSTERPACK-PERFORMANCE_MODE_POWER.description": "If you have a Plasma Orb channeled, draw {Amount} additional card at the start of your turn.",
+  "MUFFINSCARDBOOSTERPACK-PERFORMANCE_MODE_POWER.smartDescription": "If you have a Plasma Orb channeled, draw {Amount} additional card at the start of your turn.",
+  "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.title": "Virtual Machine",
+  "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.description": "At the start of your turn, if you have a Dark Orb channeled, gain {Amount} Block.",
+  "MUFFINSCARDBOOSTERPACK-VIRTUAL_MACHINE_POWER.smartDescription": "At the start of your turn, if you have a Dark Orb channeled, gain {Amount} Block."
 }
