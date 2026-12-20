@@ -1,4 +1,20 @@
 {
   "MUFFINSCARDBOOSTERPACK-ARM_GUARD.title": "Arm Guard",
-  "MUFFINSCARDBOOSTERPACK-ARM_GUARD.description": "Lose {HpLoss:diff()} HP. Gain {Block:diff()} Block."
+  "MUFFINSCARDBOOSTERPACK-ARM_GUARD.description": "Lose {HpLoss:diff()} HP. \nGain {Block:diff()} Block.",
+  "MUFFINSCARDBOOSTERPACK-RECKLESS_OFFENSE.title": "Reckless Offense",
+  "MUFFINSCARDBOOSTERPACK-RECKLESS_OFFENSE.description": "Apply {VulnerablePower:diff()} Vulnerable. \nDeal {Damage:diff()} damage. \nApply {VulnerablePower:diff()} Vulnerable to yourself.",
+  "MUFFINSCARDBOOSTERPACK-FISH_STRIKE.title": "Fish Strike",
+  "MUFFINSCARDBOOSTERPACK-FISH_STRIKE.description": "Deal {Damage:diff()} damage. \nHeal {Heal:diff()} HP.",
+  "MUFFINSCARDBOOSTERPACK-DONT_CARE.title": "Don't Care",
+  "MUFFINSCARDBOOSTERPACK-DONT_CARE.description": "Gain {RegenPower:diff()} Regen.",
+  "MUFFINSCARDBOOSTERPACK-SHARPENING_STONE.title": "Sharpening Stone",
+  "MUFFINSCARDBOOSTERPACK-SHARPENING_STONE.description": "Enchant {IfUpgraded:show:ALL Attacks|an Attack} in your hand with Sharp {Sharp:diff()}.",
+  "MUFFINSCARDBOOSTERPACK-AGGRESSIVE_MOVE.title": "Aggressive Move",
+  "MUFFINSCARDBOOSTERPACK-AGGRESSIVE_MOVE.description": "Enchant a random Attack in your draw pile with Vigorous {Vigorous:diff()}.",
+  "MUFFINSCARDBOOSTERPACK-PENT_UP.title": "Pent Up",
+  "MUFFINSCARDBOOSTERPACK-PENT_UP.description": "Deal {Damage:diff()} damage twice. \nHit an addition time for each point of strength you currently have.",
+  "MUFFINSCARDBOOSTERPACK-SHOW_OF_MIGHT.title": "Show of Might",
+  "MUFFINSCARDBOOSTERPACK-SHOW_OF_MIGHT.description": "{IfUpgraded:show:Copy the target enemy's Strength, plus 3.|Copy the target enemy's Strength.}",
+  "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.title": "Expect a Rework",
+  "MUFFINSCARDBOOSTERPACK-EXPECT_A_REWORK.description": "Gain {Block:diff()} Block. \nGain {StrengthPower:diff()} Strength."
 }

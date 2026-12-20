@@ -42,7 +42,8 @@ BaseLib prefixes every model ID with the root namespace (`MuffinsCardBoosterPack
    "MUFFINSCARDBOOSTERPACK-EXAMPLE_STRIKE.title": "Example Strike",
    "MUFFINSCARDBOOSTERPACK-EXAMPLE_STRIKE.description": "Deal {Damage:diff()} damage."
    ```
-   Use SmartFormat variable placeholders matching the card's vars (`{Damage:diff()}`, `{Block:diff()}`, `{Cards:diff()}`, `{Energy:diff()}`, ...). Keyword names like `Exhaust` can be written in text if the card has that keyword.
+   Use SmartFormat variable placeholders matching the card's vars (`{Damage:diff()}`, `{Block:diff()}`, `{HpLoss:diff()}`, `{Heal:diff()}`, `{Cards:diff()}`, `{Energy:diff()}`, ...). **`PowerVar<T>` uses the power class's full type name as its placeholder** — e.g. `new PowerVar<VulnerablePower>(1)` is `{VulnerablePower:diff()}`, NOT `{Vulnerable:diff()}`; `PowerVar<RegenPower>` is `{RegenPower:diff()}`. A wrong placeholder breaks the whole description string at runtime (other placeholders in the same description may render broken/unformatted too). Keyword names like `Exhaust` can be written in text if the card has that keyword.
+   **Do NOT put keyword names like `Exhaust`/`Retain` in the description text when they are in `CanonicalKeywords`** — the card UI appends keyword labels automatically (Exhaust goes after the description, Retain/Innate etc. before it), so writing it yourself duplicates it. Only mention keywords in prose when they are not actual keywords on the card.
 3. **Card art**: `MuffinsCardBoosterPack/images/card_portraits/big/<snake>.png`
    - Required. Size target 1000x760 (normal art) or 606x852 (full art). Only this big image is required for the card to work.
    - Optional smaller image: `MuffinsCardBoosterPack/images/card_portraits/<snake>.png` (250x190 / 250x350). Optional beta art: `MuffinsCardBoosterPack/images/card_portraits/beta/<snake>.png`.
@@ -251,6 +252,76 @@ Add the power's own title and description to `MuffinsCardBoosterPack/localizatio
 - `MuffinsCardBoosterPack/images/powers/big/<power_snake>.png` — the larger icon.
 
 Create both using the placeholder art procedure (copy the default `power.png` / `big/power.png` to the named placeholder path, or the blank filler if a default is missing). **Power cards need card art (card_portraits) in addition to these power icons.** The base class falls back to `power.png` in each folder, but still place named placeholders so the user can replace them.
+
+## Temporary combat enchantments (research notes)
+
+Enchantments can be applied only for the duration of a combat. The game already separates persistent cards from combat cards:
+
+- `PileType.Deck` holds the persistent run cards. **When a new combat starts, every deck card is cloned into the draw pile** (`Player.PopulateCombatState` calls `combatState.CloneCard(deckCard)` and assigns `combatCard.DeckVersion = deckCard`). The game's own comment on `PileType.Deck`: "modifications to cards in combat won't modify cards in here."
+- `PileType.Hand` / `Draw` / `Discard` / `Exhaust` / `Play` hold those combat clones. They are dropped after combat; the deck originals are untouched.
+- Therefore: **calling `CardCmd.Enchant<Sharp>(combatCard, amount)` on a card in a combat pile is naturally combat-only.** It modifies the clone; nothing is written back to the deck card, and next combat clones fresh from the deck. This is the same reason Armaments upgrading a hand card is temporary for the combat (`CardCmd.Upgrade(handCard)`).
+- Do **not** pass a card from `PileType.Deck` (or use `CardSelectCmd.FromDeckForEnchantment`) for temporary enchantments — that is how permanent run enchantments work. `Kifuda` / `GnarledHammer` iterate `FromDeckForEnchantment`, then call `CardCmd.Enchant(canonicalEnchantment.ToMutable(), deckCard, amount)`, which permanently modifies the deck card and saves with the run (`CardModel.ToSerializable` includes `Enchantment`).
+- There is no built-in duration/timer on `EnchantmentModel`. Combat-lifetime comes from combat clones; if you need it to end earlier than combat end, call `CardCmd.ClearEnchantment(card)` (see caveats below).
+
+### Example: `Sharp`
+
+`MegaCrit.Sts2.Core.Models.Enchantments.Sharp` is a good template:
+
+```csharp
+public sealed class Sharp : EnchantmentModel
+{
+    public override bool ShowAmount => true;
+    public override bool CanEnchantCardType(CardType cardType) => cardType == CardType.Attack;
+    public override decimal EnchantDamageAdditive(decimal originalDamage, ValueProp props) =>
+        props.IsPoweredAttack() ? base.Amount : 0m;
+}
+```
+
+- It only applies to Attacks; it adds `Amount` damage to powered attacks.
+- It does **not** mutate the card's `DynamicVars`, keywords, cost, etc. in `OnEnchant()`. Its effect is read live from `card.Enchantment` during damage calculation (`Hook.ModifyDamage` / `DamageVar.UpdateCardPreview`) and `EnchantDamageAdditive`.
+- Because of that, clearing it (`CardCmd.ClearEnchantment`) immediately removes the bonus with no stat rollback needed. Same style of hook-driven enchantments: `Nimble` (block), `Adroit` (block), `Instinct`/`Corrupted` (damage multiplier), `Glam` (play count).
+- `Sharp` uses default `IsStackable => false`: a card can have only one enchantment, and `CardCmd.Enchant` throws if `CanEnchant(card)` is false (e.g. non-Attack, already enchanted). Always filter/guard with `ModelDb.Enchantment<Sharp>().CanEnchant(card)`.
+
+### Applying to a hand card in combat
+
+```csharp
+using MegaCrit.Sts2.Core.CardSelection;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Enchantments;
+
+// In OnPlay:
+var sharp = ModelDb.Enchantment<Sharp>();
+int amount = 2;
+var selected = await CardSelectCmd.FromHand(
+    choiceContext, Owner,
+    new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1),
+    c => sharp.CanEnchant(c),
+    this);
+
+foreach (var card in selected)
+{
+    CardCmd.Enchant<Sharp>(card, amount); // modifies the combat clone only
+    CardCmd.Preview(card);                // optional value-change preview VFX
+}
+```
+
+- `CardCmd.Enchant<T>(card, amount)` creates a mutable enchantment via `ModelDb.Enchantment<T>().ToMutable()` and calls `card.EnchantInternal` + `enchantment.ModifyCard()`.
+- `HoverTipFactory.FromEnchantment<T>(amount)` already returns `IEnumerable<IHoverTip>` — assign it directly to `ExtraHoverTips` (or `.ToList()`), don't wrap it in a `[...]` collection expression.
+- `CardSelectorPrefs.EnchantSelectionPrompt` is a built-in prompt string, so no card-specific `.selectionScreenPrompt` localization is required for this selection.
+- For non-targeted application (e.g. all Attacks in hand), loop `PileType.Hand.GetPile(Owner).Cards.Where(c => sharp.CanEnchant(c))`, call `CardCmd.Enchant<Sharp>(c, amount)`, and guard each card.
+- `CardCmd.Enchant` on a combat card also checks `canEnchant` and won't record deck enchant history (that history block only runs for `PileType.Deck` cards).
+
+### Caveats for temporary enchantments that end before combat ends
+
+- `CardCmd.ClearEnchantment(card)` calls `card.ClearEnchantmentInternal()`, which clears the enchantment reference and fires `EnchantmentChanged`. It does **not** call a custom "un-enchant" undo hook and does not automatically recalc card vars.
+- Hook-based enchantments (`Sharp`, `Nimble`, `Adroit`, `Instinct`, `Corrupted`, `Glam`, etc.) are safe: once the reference is cleared, the hook contribution is gone.
+- Enchantments that mutate the card in `OnEnchant()` do **not** undo themselves on clear, so be careful using them for temporary effects:
+  - `RoyallyApproved` adds `Innate` + `Retain` keywords
+  - `Goopy` adds `Exhaust` (and also bumps `DeckVersion.Enchantment.Amount` — do not copy for temporary)
+  - `Steady` adds `Retain`; `TezcatarasEmber` changes energy cost; `SoulsPower` etc. also mutate state
+- If you need one of those temporarily, snapshot the affected card fields before applying and restore them alongside `ClearEnchantment`, or implement a custom temporary power/hook instead. For most "buff this card's numbers for combat" ideas, a hook-driven existing enchantment like `Sharp`/`Nimble` is the safe choice, or build a custom `EnchantmentModel` implementing `EnchantDamageAdditive`/`EnchantBlockAdditive`/`EnchantDamageMultiplicative`.
+- Applying an enchantment to a card that already has a different enchantment is rejected by `CanEnchant`; choose unenchanted cards or plan a custom model.
 
 ## Validation checklist
 
