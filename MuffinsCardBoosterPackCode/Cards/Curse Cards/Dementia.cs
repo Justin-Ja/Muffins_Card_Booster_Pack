@@ -22,17 +22,26 @@ public class Dementia() : MuffinsCardBoosterPackCard(-1,
 
     protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
-        var otherCards = PileType.Hand.GetPile(Owner).Cards.Where(c => c != this).ToList();
-        CardModel? otherCard = Owner.RunState.Rng.CombatCardSelection.NextItem(otherCards);
-
-        if (otherCard != null)
+        List<CardModel> cardsInHand = PileType.Hand.GetPile(Owner).Cards.ToList();
+        if (!cardsInHand.Contains(this))
         {
-            await CardCmd.Exhaust(choiceContext, otherCard);
+            cardsInHand.Add(this);
+        }
+
+        CardModel? chosen = Owner.RunState.Rng.CombatCardSelection.NextItem(cardsInHand);
+        if (chosen == null)
+        {
             return;
         }
 
-        // No other cards in hand: mark self as Ethereal so the turn-end handler exhausts this card
-        // instead of discarding it.
-        AddKeyword(CardKeyword.Ethereal);
+        if (chosen == this)
+        {
+            // This card is in the Play pile during OnTurnEndInHand; Ethereal makes the turn-end
+            // cleanup exhaust it instead of discarding it.
+            AddKeyword(CardKeyword.Ethereal);
+            return;
+        }
+
+        await CardCmd.Exhaust(choiceContext, chosen);
     }
 }

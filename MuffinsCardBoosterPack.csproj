@@ -62,6 +62,7 @@
 
     <ItemGroup>
         <Folder Include="MuffinsCardBoosterPack\images\card_portraits\big\"/>
+        <Folder Include="MuffinsCardBoosterPack\images\card_portraits\Curse Cards\" />
         <Folder Include="MuffinsCardBoosterPack\images\powers\big\"/>
         <Folder Include="MuffinsCardBoosterPack\images\relics\big\"/>
     </ItemGroup>
