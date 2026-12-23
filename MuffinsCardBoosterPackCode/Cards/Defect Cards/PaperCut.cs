@@ -40,4 +40,10 @@ public class PaperCut() : MuffinsCardBoosterPackCard(0,
         await PowerCmd.Apply<PaperCutStrengthPower>(choiceContext, cardPlay.Target,
             DynamicVars[nameof(StrengthPower)].BaseValue, Owner.Creature, this);
     }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars[nameof(StrengthPower)].UpgradeValueBy(1m);
+    }
 }
