@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace MuffinsCardBoosterPack.MuffinsCardBoosterPackCode.Cards;
 
 [Pool(typeof(SilentCardPool))]
-public class OldHazeBetter() : MuffinsCardBoosterPackCard(1,
+public class OldHazeBetter() : MuffinsCardBoosterPackCard(2,
     CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>

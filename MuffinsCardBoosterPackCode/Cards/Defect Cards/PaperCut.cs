@@ -18,7 +18,7 @@ public class PaperCut() : MuffinsCardBoosterPackCard(0,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(3m, ValueProp.Move),
+        new DamageVar(5m, ValueProp.Move),
         new PowerVar<StrengthPower>(1m)
     ];
 
@@ -43,7 +43,7 @@ public class PaperCut() : MuffinsCardBoosterPackCard(0,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Damage.UpgradeValueBy(3m);
         DynamicVars[nameof(StrengthPower)].UpgradeValueBy(1m);
     }
 }
