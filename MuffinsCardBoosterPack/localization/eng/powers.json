@@ -16,5 +16,14 @@
   "MUFFINSCARDBOOSTERPACK-ROYAL_RETRIBUTION_POWER.smartDescription": "At the start of your turn, if you took unblocked damage since your last turn, gain {Amount} Vigor.",
   "MUFFINSCARDBOOSTERPACK-REVERB_POWER.title": "Reverb",
   "MUFFINSCARDBOOSTERPACK-REVERB_POWER.description": "Whenever you Forge, Forge for an additional {Amount}.",
-  "MUFFINSCARDBOOSTERPACK-REVERB_POWER.smartDescription": "Whenever you Forge, Forge for an additional {Amount}."
+  "MUFFINSCARDBOOSTERPACK-REVERB_POWER.smartDescription": "Whenever you Forge, Forge for an additional {Amount}.",
+  "MUFFINSCARDBOOSTERPACK-VITAL_WEAKSPOT_POWER.title": "Vital Weakspot",
+  "MUFFINSCARDBOOSTERPACK-VITAL_WEAKSPOT_POWER.description": "Whenever you Impale an enemy, apply 1 Weak for 1 turn. Whenever you Dislodge an arrow, apply 1 Vulnerable for 1 turn.",
+  "MUFFINSCARDBOOSTERPACK-VITAL_WEAKSPOT_POWER.smartDescription": "Whenever you Impale an enemy, apply 1 Weak for 1 turn. Whenever you Dislodge an arrow, apply 1 Vulnerable for 1 turn.",
+  "MUFFINSCARDBOOSTERPACK-RHYTHMIC_TRANCE_POWER.title": "Rhythmic Trance",
+  "MUFFINSCARDBOOSTERPACK-RHYTHMIC_TRANCE_POWER.description": "Whenever you gain a melody, gain {Amount} Aim.",
+  "MUFFINSCARDBOOSTERPACK-RHYTHMIC_TRANCE_POWER.smartDescription": "Whenever you gain a melody, gain {Amount} Aim.",
+  "MUFFINSCARDBOOSTERPACK-FAST_TEMPO_POWER.title": "Fast Tempo",
+  "MUFFINSCARDBOOSTERPACK-FAST_TEMPO_POWER.description": "After you play 9 cards in a turn, next turn draw extra cards and gain extra Energy.",
+  "MUFFINSCARDBOOSTERPACK-FAST_TEMPO_POWER.smartDescription": "After you play 9 cards in a turn, next turn draw extra cards and gain extra Energy."
 }
