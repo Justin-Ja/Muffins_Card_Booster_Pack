@@ -10,5 +10,11 @@
   "MUFFINSCARDBOOSTERPACK-SOUL_REAPING_POWER.smartDescription": "Whenever an enemy dies, add {Amount} Souls to your draw pile and 1 Soul to your hand.",
   "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.title": "Foreshadowing",
   "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.description": "Whenever any creature dies, apply {Amount} Doom to ALL enemies.",
-  "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.smartDescription": "Whenever any creature dies, apply {Amount} Doom to ALL enemies."
+  "MUFFINSCARDBOOSTERPACK-FORESHADOWING_POWER.smartDescription": "Whenever any creature dies, apply {Amount} Doom to ALL enemies.",
+  "MUFFINSCARDBOOSTERPACK-ROYAL_RETRIBUTION_POWER.title": "Royal Retribution",
+  "MUFFINSCARDBOOSTERPACK-ROYAL_RETRIBUTION_POWER.description": "At the start of your turn, if you took unblocked damage since your last turn, gain {Amount} Vigor.",
+  "MUFFINSCARDBOOSTERPACK-ROYAL_RETRIBUTION_POWER.smartDescription": "At the start of your turn, if you took unblocked damage since your last turn, gain {Amount} Vigor.",
+  "MUFFINSCARDBOOSTERPACK-REVERB_POWER.title": "Reverb",
+  "MUFFINSCARDBOOSTERPACK-REVERB_POWER.description": "Whenever you Forge, Forge for an additional {Amount}.",
+  "MUFFINSCARDBOOSTERPACK-REVERB_POWER.smartDescription": "Whenever you Forge, Forge for an additional {Amount}."
 }
