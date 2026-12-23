@@ -11,7 +11,7 @@ namespace MuffinsCardBoosterPack.MuffinsCardBoosterPackCode.Cards;
 
 [Pool(typeof(ColorlessCardPool))]
 public class FastTempo() : MuffinsCardBoosterPackCard(1,
-    CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
